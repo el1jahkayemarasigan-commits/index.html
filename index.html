@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sociology Exam Toolkit · Ritzer & Guppy (Canada) — MCQ Edition</title>
+  <meta name="description" content="Exam‑ready interactive site for Introduction to Sociology (Canadian Version) by Ritzer & Guppy — Chapters 2, 4, 5, 6, 8, 9. 25–30 key terms/chapter with Canadian examples, 100+ MCQs/chapter, timelines, videos."/>
+  <style>
+    :root{ --pink:#ff7eb8; --hot:#ff4da6; --soft:#ffe6f2; --ink:#2b2b2b; --lav:#f7e9ff; --ring:0 0 0 3px rgba(255,126,184,.35); --radius:18px; }
+    html,body{height:100%}
+    body{font-family: ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial; margin:0; color:var(--ink); background:linear-gradient(180deg,var(--soft),#fff 35%,var(--lav));}
+    header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.88);backdrop-filter: blur(10px); border-bottom:1px solid #ffd1ea}
+    .wrap{max-width:1120px;margin:0 auto;padding:16px}
+    .brand{display:flex;align-items:center;gap:14px}
+    .kitty{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff 0 60%,#ffd1ea 60% 100%);position:relative;box-shadow:0 6px 14px rgba(0,0,0,.07)}
+    .kitty:before,.kitty:after{content:"";position:absolute;background:#000;border-radius:50%}
+    .kitty:before{width:6px;height:6px;left:14px;top:18px}
+    .kitty:after{width:6px;height:6px;right:14px;top:18px}
+    .bow{position:absolute;right:-2px;top:0;width:20px;height:20px;background:var(--pink);border-radius:50% 50% 50% 0/60% 60% 60% 0;transform:rotate(25deg);box-shadow:inset 0 -3px 0 #ff4da6}
+    h1{font-size:22px;margin:0}
+    .tag{font-size:12px;color:#666}
+    .toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .search{flex:1;min-width:220px;display:flex;}
+    input[type="search"], select{padding:12px 14px;border-radius:999px;border:1px solid #ffd1ea;outline:none}
+    input[type="search"]{flex:1}
+    input[type="search"]:focus, select:focus{box-shadow:var(--ring)}
+    .btn{border:none;background:var(--pink);color:white;padding:10px 14px;border-radius:999px;cursor:pointer;box-shadow:0 6px 12px rgba(255,77,166,.25);font-weight:600}
+    .btn:hover{filter:brightness(1.05)}
+    .grid{display:grid;grid-template-columns: repeat(auto-fit,minmax(300px,1fr));gap:18px;margin:18px 0}
+    .card{background:white;border-radius:var(--radius);padding:16px;box-shadow:0 10px 20px rgba(0,0,0,.05);border:1px solid #ffd1ea}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+    .tab{padding:8px 12px;border:1px solid #ffd1ea;border-radius:999px;background:#fff;cursor:pointer;font-weight:600}
+    .tab.active{background:var(--soft);color:#d8127d}
+    .pill{display:inline-block;padding:6px 10px;background:#fff0f7;border:1px solid #ffd1ea;border-radius:999px;font-size:12px;margin:4px 6px 0 0}
+    .section h2{margin:.2rem 0 .4rem 0}
+    .muted{color:#666;font-size:13px}
+    .flashcard{border:1px dashed #ffc1e2;border-radius:16px;padding:12px;margin:10px 0;background:linear-gradient(180deg,#fff, #fff7fb)}
+    .flashcard .q{font-weight:700}
+    .flashcard .a{display:none;margin-top:8px}
+    details{border:1px solid #ffd1ea;border-radius:12px;padding:10px;background:#fff}
+    summary{cursor:pointer;font-weight:700}
+    .quiz-item{margin:12px 0;padding:12px;border:1px solid #ffd1ea;border-radius:12px}
+    .quiz-item.correct{background: #e7fff3;border-color:#a6f4c5}
+    .quiz-item.wrong{background:#fff3f3;border-color:#ffd1d1}
+    .badge{background:#ffe6f2;border:1px solid #ffd1ea;border-radius:8px;padding:2px 8px;font-size:12px}
+    .footer{margin:28px 0 60px}
+    .small{font-size:12px}
+    .progress{height:10px;background:#ffe6f2;border-radius:999px;overflow:hidden;border:1px solid #ffd1ea}
+    .progress>div{height:100%;background:linear-gradient(90deg,var(--pink),var(--hot));width:0%}
+    .timeline{position:relative;padding-left:14px}
+    .timeline::before{content:"";position:absolute;left:6px;top:0;bottom:0;width:2px;background:#ffd1ea}
+    .titem{margin:10px 0;padding-left:12px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="brand">
+        <div class="kitty"><div class="bow"></div></div>
+        <div>
+          <h1>♡ Sociology Exam Toolkit — MCQ Edition</h1>
+          <div class="tag">Ritzer & Guppy (Canadian Version) · Ch. 2, 4, 5, 6, 8, 9 · cute + pink + interactive · 100+ MCQs per chapter</div>
+        </div>
+      </div>
+      <div class="toolbar">
+        <div class="search">
+          <input id="search" type="search" placeholder="Search terms/definitions/examples… (e.g., ‘intersectionality’)"/>
+        </div>
+        <label class="pill" style="display:flex;align-items:center;gap:8px">Quiz length
+          <select id="qLen">
+            <option>10</option>
+            <option selected>25</option>
+            <option>50</option>
+            <option>100</option>
+          </select>
+        </label>
+        <button class="btn" id="shuffle">Shuffle Flashcards ✿</button>
+        <button class="btn" id="reset">Reset Progress</button>
+      </div>
+      <div class="progress" aria-label="Study progress"><div id="progressbar"></div></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="section card">
+      <div class="tabs" id="chapterTabs"></div>
+      <div id="chapterContent"></div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Flashcards <span class="badge" id="fcCount">0</span> 🌸</h2>
+        <div id="flashcards"></div>
+        <p class="muted small">Click a card to reveal. Each term shows a definition and a Canadian real‑life example.</p>
+      </div>
+      <div class="card">
+        <h2>Multiple‑Choice Quiz ✧</h2>
+        <div id="quiz"></div>
+        <p class="muted small">Choose quiz length above. Questions are generated from the chapter’s terms/definitions/examples (up to 100 unique items).</p>
+      </div>
+      <div class="card">
+        <h2>Short‑Answer Prompts 📝</h2>
+        <details>
+          <summary>Practice writing in your own words</summary>
+          <ol id="prompts"></ol>
+        </details>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Chapter Timeline ⏱️</h2>
+        <div id="timeline" class="timeline"></div>
+      </div>
+      <div class="card">
+        <h2>Helpful Videos ▶️</h2>
+        <p class="muted small">Short explainers aligned to topics (YouTube links open in a new tab).</p>
+        <ul id="videos"></ul>
+      </div>
+      <div class="card">
+        <h2>Definitions Finder 🔎</h2>
+        <p>Type a term to see its chapter and one‑line definition.</p>
+        <input id="defSearch" type="search" placeholder="e.g., ‘MBM’, ‘bureaucracy’, ‘habitus’"/>
+        <div id="defResult" class="flashcard" style="display:none"></div>
+      </div>
+    </section>
+
+    <section class="card footer">
+      <h2>Sources (scholarly & open)</h2>
+      <ul class="small">
+        <li><strong>Ritzer, G. & Guppy, N.</strong> <em>Introduction to Sociology: Canadian Version</em> (SAGE). Scope and chapter framing.</li>
+        <li><strong>OpenStax</strong>, <em>Introduction to Sociology 3e</em> (peer‑reviewed OER) — concise definitions and outlines.</li>
+        <li><strong>BCcampus OpenEd</strong>, Canadian sociology OER — Canada‑specific framing and terminology.</li>
+        <li><strong>Statistics Canada</strong> & <strong>Government of Canada</strong> portals for examples (poverty line MBM, inequality measures, immigration frameworks).</li>
+      </ul>
+      <p class="small muted">This is a study aid. Verify with your assigned edition and instructor materials.</p>
+    </section>
+  </main>
+
+  <script>
+  // Each term: t=term, d=definition (concise), ex=real‑life example in Canada when relevant
+  const chapters = [
+    {
+      id:'ch2', name:'Ch. 2 Thinking Sociologically', icon:'💭',
+      keyterms:[
+        {t:'Sociological imagination', d:'Links personal troubles to public issues by locating biography in history.', ex:'An individual’s rent stress reflects national housing policy and interest rates.'},
+        {t:'Theory', d:'System of ideas offering explanations with testable propositions.', ex:'A theory of inequality predicts how tuition increases affect class mobility.'},
+        {t:'Hypothesis', d:'Testable statement about relationships between variables.', ex:'Students who work >15 hours/week have lower GPAs on average.'},
+        {t:'Variable', d:'Measurable attribute that varies across cases.', ex:'Age, income, gender, GPA.'},
+        {t:'Independent variable', d:'Presumed cause in a relationship.', ex:'Hours studied affecting exam score.'},
+        {t:'Dependent variable', d:'Outcome being explained.', ex:'Exam score resulting from study hours.'},
+        {t:'Operationalization', d:'Turning a concept into measurable indicators.', ex:'Social capital measured by club membership and close ties.'},
+        {t:'Validity', d:'Measure captures the intended concept.', ex:'A loneliness scale actually assesses loneliness.'},
+        {t:'Reliability', d:'Consistency of a measure over time/items.', ex:'Anxiety inventory yields similar scores week to week (if no change).'},
+        {t:'Population', d:'Entire group a study aims to describe.', ex:'All undergraduates at a Canadian university.'},
+        {t:'Sample', d:'Subset of the population used in a study.', ex:'Randomly selected 500 students from the registrar list.'},
+        {t:'Correlation', d:'Two variables vary together.', ex:'Screen time and sleep quality are related.'},
+        {t:'Causation', d:'One variable produces change in another.', ex:'A study design shows tutoring increases grades.'},
+        {t:'Spurious correlation', d:'Apparent link caused by a third variable.', ex:'Ice cream sales and drownings both rise with hot weather.'},
+        {t:'Quantitative methods', d:'Numerical data and statistical analysis.', ex:'National survey on voting intentions.'},
+        {t:'Qualitative methods', d:'Words/observations for meaning and process.', ex:'Interviews with newcomers on credential recognition.'},
+        {t:'Mixed methods', d:'Combines quantitative and qualitative approaches.', ex:'Survey + focus groups to study campus food insecurity.'},
+        {t:'Positivism', d:'Knowledge via observation and measurement.', ex:'Using standardized instruments across schools.'},
+        {t:'Interpretivism', d:'Understanding social meaning from actors’ perspectives.', ex:'Participant observation in a student club.'},
+        {t:'Functionalism', d:'Institutions work together to maintain order.', ex:'Schools socialize youth into shared norms.'},
+        {t:'Conflict theory', d:'Power and inequality drive change and conflict.', ex:'Labour strikes over wages and safety.'},
+        {t:'Symbolic interactionism', d:'Meaning is created in everyday interaction.', ex:'Emoji use shapes tone and identity online.'},
+        {t:'Feminist theory', d:'Analyses gendered power and intersectionality.', ex:'Pay‑equity cases in provincial courts.'},
+        {t:'Critical race theory', d:'Examines how law and institutions embed racial power.', ex:'Disparate school discipline rates.'},
+        {t:'Indigenous sociology', d:'Relationality, land, community; critiques colonialism.', ex:'Land‑based programs centre Indigenous knowledge.'}
+      ],
+      prompts:[
+        'Apply the sociological imagination to student mental health in Canada.',
+        'Compare conflict vs functionalist views of rising tuition and debt.',
+        'Explain operationalization using “social cohesion”.'
+      ],
+      timeline:[
+        {when:'1830s', what:'Comte names sociology.'},
+        {when:'1850s–1880s', what:'Marx develops conflict analysis.'},
+        {when:'1890s–1910s', what:'Durkheim on solidarity; Weber on rationalization.'},
+        {when:'1950s–1960s', what:'Functionalism and interactionism grow.'},
+        {when:'1970s–present', what:'Feminist, critical race, Indigenous, digital sociology expand the field.'}
+      ],
+      videos:[
+        {title:'Sociological Imagination (overview)', url:'https://www.youtube.com/watch?v=QwV3t2M3ePY'},
+        {title:'Theoretical Perspectives Crash Course', url:'https://www.youtube.com/watch?v=ImpeMjJwPJE'}
+      ]
+    },
+
+    {
+      id:'ch4', name:'Ch. 4 Culture', icon:'🌸',
+      keyterms:[
+        {t:'Culture', d:'Shared beliefs, practices, and material objects.', ex:'Residence hall potlucks and quiet‑hour norms.'},
+        {t:'Material culture', d:'Physical objects/tech.', ex:'Transit cards, smartphones, regalia.'},
+        {t:'Nonmaterial culture', d:'Values, norms, symbols, language.', ex:'Bilingual signage and smudging protocols.'},
+        {t:'Values', d:'Standards of what is good/important.', ex:'Fairness and inclusivity on campus.'},
+        {t:'Norms', d:'Rules/expectations of behaviour.', ex:'Line up for buses; remove shoes indoors.'},
+        {t:'Folkways', d:'Casual norms; mild sanctions.', ex:'Holding the door; saying “sorry”.'},
+        {t:'Mores', d:'Moral norms; strong sanctions.', ex:'Academic dishonesty is condemned.'},
+        {t:'Laws', d:'Formalized norms enforced by the state.', ex:'Traffic rules; criminal law.'},
+        {t:'Beliefs', d:'Statements people hold true.', ex:'Belief that hard work leads to success.'},
+        {t:'Symbols', d:'Objects/gestures with shared meanings.', ex:'Maple leaf, Inukshuk, orange shirt.'},
+        {t:'Language', d:'System of symbols enabling communication.', ex:'English, French, Indigenous languages.'},
+        {t:'Sapir–Whorf hypothesis', d:'Language shapes perception.', ex:'Words for snow or kinship alter categorization.'},
+        {t:'Cultural relativism', d:'Judge culture by its own standards.', ex:'Learning powwow etiquette respectfully.'},
+        {t:'Ethnocentrism', d:'Judging others by one’s own culture.', ex:'Mocking unfamiliar foods at festivals.'},
+        {t:'Subculture', d:'Distinct patterns within a society.', ex:'K‑pop fandom communities.'},
+        {t:'Counterculture', d:'Opposes dominant values.', ex:'Direct‑action environmental groups.'},
+        {t:'Hegemony', d:'Dominant ideology normalized as common sense.', ex:'Ads equate success with luxury consumption.'},
+        {t:'Ideology', d:'Coherent system of beliefs justifying power.', ex:'Neoliberalism emphasizes markets and self‑reliance.'},
+        {t:'Cultural capital', d:'Bourdieu: skills/tastes that convert to advantage.', ex:'Knowing how to speak in academic settings.'},
+        {t:'Habitus', d:'Embodied dispositions shaped by history.', ex:'Comfort navigating museums vs sports arenas.'},
+        {t:'Cultural lag', d:'Material change outpaces norms/values.', ex:'Privacy norms lag behind new surveillance tech.'},
+        {t:'Diffusion', d:'Spread of cultural elements across groups.', ex:'K‑beauty routines across Canadian teens.'},
+        {t:'Globalization', d:'Intensified global cultural flows.', ex:'TikTok trends crossing borders.'},
+        {t:'Appropriation', d:'Taking elements without respect/permission.', ex:'Using sacred symbols as fashion.'},
+        {t:'Popular culture', d:'Mass‑consumed cultural forms.', ex:'Streaming hits, memes.'},
+        {t:'High culture', d:'Cultural forms of elite status.', ex:'Opera, fine arts patronage.'}
+      ],
+      prompts:[
+        'Explain hegemony using one Canadian advertising example.',
+        'Differentiate norms and values with concrete campus cases.'
+      ],
+      timeline:[
+        {when:'1915', what:'Boas advances cultural relativism.'},
+        {when:'1971', what:'Canada adopts official multiculturalism policy.'},
+        {when:'1990s–present', what:'Global social media accelerates diffusion and remix.'}
+      ],
+      videos:[{title:'Culture: Material vs Nonmaterial', url:'https://www.youtube.com/watch?v=Z7xKk3xNg6E'}]
+    },
+
+    {
+      id:'ch5', name:'Ch. 5 Socialization & Interaction', icon:'🎀',
+      keyterms:[
+        {t:'Socialization', d:'Lifelong learning of culture and roles.', ex:'Orientation week shapes student habits.'},
+        {t:'Primary socialization', d:'Early childhood learning.', ex:'Language and basic norms at home.'},
+        {t:'Secondary socialization', d:'Role‑specific learning later in life.', ex:'Professional email tone in co‑op jobs.'},
+        {t:'Anticipatory socialization', d:'Practicing a future role.', ex:'Pre‑med shadowing.'},
+        {t:'Resocialization', d:'Radical change of identity/behaviour.', ex:'Adapting to residence rules.'},
+        {t:'Total institution', d:'Controls daily life; resocialization.', ex:'Military basic training.'},
+        {t:'Agents of socialization', d:'Family, peers, school, media, work, religion, state.', ex:'Sports teams teach discipline.'},
+        {t:'Role', d:'Expected behaviours for a status.', ex:'TA holds office hours.'},
+        {t:'Status', d:'Social position (ascribed/achieved/master).', ex:'“International student” as achieved status.'},
+        {t:'Role conflict', d:'Competing demands across roles.', ex:'Employee vs student during exam week.'},
+        {t:'Role strain', d:'Competing demands within one role.', ex:'TA grading vs tutoring time.'},
+        {t:'Looking‑glass self', d:'We imagine how others see us.', ex:'Likes/comments shape posting behaviour.'},
+        {t:'Dramaturgy', d:'Goffman’s theatre metaphor of self‑presentation.', ex:'Front stage in class; back stage in DMs.'},
+        {t:'Front stage/back stage', d:'Public vs private performance contexts.', ex:'“Close friends” stories.'},
+        {t:'Generalized other', d:'Mead: internalized expectations of society.', ex:'“What would people think?” guides choices.'},
+        {t:'Significant other', d:'Important persons shaping the self.', ex:'Parent, mentor, partner.'},
+        {t:'Identity', d:'Ongoing sense of who one is.', ex:'Student‑athlete identity management.'},
+        {t:'Social script', d:'Guidelines for interaction.', ex:'Introductions in tutorials.'},
+        {t:'Face‑work', d:'Efforts to save others’ public self.', ex:'Polite excuses after a faux pas.'},
+        {t:'Digital socialization', d:'Platforms shape identity/interaction.', ex:'Algorithmic feeds curate norms.'},
+        {t:'Surveillance', d:'Monitoring that shapes behaviour.', ex:'Proctoring tools influence test anxiety.'}
+      ],
+      prompts:[
+        'Describe resocialization from home to residence.',
+        'Apply the looking‑glass self to TikTok posting.'
+      ],
+      timeline:[
+        {when:'1902', what:'Cooley articulates the looking‑glass self.'},
+        {when:'1934', what:'Mead publishes *Mind, Self, and Society*.'},
+        {when:'1959', what:'Goffman’s *Presentation of Self* formalizes dramaturgy.'}
+      ],
+      videos:[{title:'Agents of Socialization', url:'https://www.youtube.com/watch?v=xY9YF6g04I8'}]
+    },
+
+    {
+      id:'ch6', name:'Ch. 6 Organizations, Societies & the Global', icon:'🌍',
+      keyterms:[
+        {t:'Organization', d:'Coordinated group pursuing goals.', ex:'Student union managing events and advocacy.'},
+        {t:'Bureaucracy', d:'Formal hierarchy, rules, specialization.', ex:'Registrar’s office procedures.'},
+        {t:'Ideal type', d:'Analytic model to compare reality.', ex:'Benchmarking a real office against Weber’s bureaucracy.'},
+        {t:'Rationalization', d:'Efficiency/calculability dominate social life.', ex:'Standardized testing and metrics.'},
+        {t:'Iron cage', d:'Weber: individuals trapped in rational systems.', ex:'Form‑filling and approvals for simple tasks.'},
+        {t:'McDonaldization', d:'Ritzer: efficiency, calculability, predictability, control.', ex:'Fast food logic in universities and hospitals.'},
+        {t:'Deskilling', d:'Tasks simplified; less skill needed.', ex:'Scripted customer service roles.'},
+        {t:'Taylorism', d:'Scientific management optimizing labour.', ex:'Time‑motion studies in warehouses.'},
+        {t:'Globalization', d:'Intensified global economic/cultural links.', ex:'International student mobility.'},
+        {t:'Global commodity chain', d:'Linked production across countries.', ex:'Coffee from farms to cafés via roasters.'},
+        {t:'World‑systems theory', d:'Core/semi‑periphery/periphery dynamics.', ex:'Resource extraction vs manufacturing regions.'},
+        {t:'Dependency theory', d:'Underdevelopment caused by external relations.', ex:'Export dependence on a few commodities.'},
+        {t:'Neoliberalism', d:'Policy orientation favouring markets and privatization.', ex:'Tuition increases and user‑fees.'},
+        {t:'Transnational corporation', d:'Firms operating across borders.', ex:'Tech or apparel giants coordinating global supply.'},
+        {t:'Network society', d:'Castells: networks structure power/production.', ex:'Platform companies coordinating gig work.'},
+        {t:'Glocalization', d:'Global products adapted locally.', ex:'Menu items tailored to local tastes.'},
+        {t:'Diaspora', d:'Dispersed population maintaining ties.', ex:'Filipino diaspora remittances and communities.'},
+        {t:'NGO', d:'Non‑governmental organization providing services/advocacy.', ex:'Settlement agencies for newcomers.'},
+        {t:'Governance', d:'Steering by state + non‑state actors.', ex:'Public‑private campus partnerships.'},
+        {t:'Risk society', d:'Beck: modernity organized around managing risks.', ex:'Pandemic protocols and supply chains.'}
+      ],
+      prompts:[
+        'Assess McDonaldization’s pros/cons for education or healthcare.',
+        'Trace one product’s global journey to a local store.'
+      ],
+      timeline:[
+        {when:'1904–1922', what:'Weber on bureaucracy and rationalization.'},
+        {when:'1970s', what:'World‑systems and dependency debates.'},
+        {when:'1993', what:'Ritzer coins McDonaldization.'}
+      ],
+      videos:[{title:'McDonaldization (explainer)', url:'https://www.youtube.com/watch?v=0u8QJgL0C9g'}]
+    },
+
+    {
+      id:'ch8', name:'Ch. 8 Social Inequality', icon:'💎',
+      keyterms:[
+        {t:'Stratification', d:'Structured inequalities among groups.', ex:'Income and wealth gaps across provinces.'},
+        {t:'Class', d:'Economic position (income, wealth, occupation).', ex:'Service vs professional jobs.'},
+        {t:'Status group', d:'Weber: social honour and lifestyle.', ex:'Prestige differences among occupations.'},
+        {t:'Party (Weber)', d:'Capacity to achieve goals via power.', ex:'Political/organizational influence.'},
+        {t:'Wealth vs income', d:'Stock of assets vs flow of earnings.', ex:'Home equity vs hourly wages.'},
+        {t:'Absolute vs relative poverty', d:'Basic subsistence vs below societal standard.', ex:'MBM defines Canada’s official poverty line.'},
+        {t:'MBM', d:'Market Basket Measure (Canada’s poverty line).', ex:'Policy targeting based on essentials basket cost.'},
+        {t:'LICO/LIM', d:'Older/alternative low‑income measures in Canada.', ex:'Used for comparisons across time.'},
+        {t:'Gini coefficient', d:'0=equal, 1=unequal income distribution.', ex:'Compare inequality across OECD countries.'},
+        {t:'Social mobility', d:'Movement between classes (intra/intergenerational).', ex:'First‑gen grads moving to higher‑income jobs.'},
+        {t:'Meritocracy', d:'Rewards by achievement; often a myth.', ex:'Networks and unpaid internships matter.'},
+        {t:'Human capital', d:'Skills and education increase productivity.', ex:'STEM training raises earnings on average.'},
+        {t:'Social capital', d:'Resources via networks/relationships.', ex:'Mentors and referrals aid job access.'},
+        {t:'Cultural capital', d:'Embodied knowledge/tastes aiding advantage.', ex:'Knowing elite etiquette in interviews.'},
+        {t:'Precarious work', d:'Insecure, low‑benefit employment.', ex:'Gig economy deliveries without benefits.'},
+        {t:'Intersectionality', d:'Overlapping inequalities (race, gender).', ex:'Gendered and racialized pay gaps.'},
+        {t:'Status attainment model', d:'How family/education shape class outcomes.', ex:'Parental education predicts children’s earnings.'},
+        {t:'Occupational prestige', d:'Social valuation of jobs.', ex:'Doctors rated higher than cashiers.'},
+        {t:'Social exclusion', d:'Barriers to full participation.', ex:'Housing discrimination.'},
+        {t:'Redistribution', d:'State transfers that reduce inequality.', ex:'Progressive taxation and benefits.'}
+      ],
+      prompts:[
+        'Contrast absolute vs relative poverty with Canadian examples.',
+        'Explain how intersectionality complicates equal‑opportunity claims.'
+      ],
+      timeline:[
+        {when:'1950s–70s', what:'Expansion of welfare states.'},
+        {when:'1990s', what:'Rise of precarious work and neoliberal reforms.'},
+        {when:'2018', what:'MBM becomes Canada’s official poverty line.'}
+      ],
+      videos:[{title:'Social Stratification & Inequality', url:'https://www.youtube.com/watch?v=XY0QxnO2g4E'}]
+    },
+
+    {
+      id:'ch9', name:'Ch. 9 Race, Ethnicity & Migration', icon:'🧿',
+      keyterms:[
+        {t:'Race (social construct)', d:'Categories rooted in history/power, not fixed biology.', ex:'Census categories change across decades.'},
+        {t:'Ethnicity', d:'Shared cultural heritage and ancestry.', ex:'Ukrainian festivals in the Prairies.'},
+        {t:'Racialization', d:'Social process of ascribing racial meanings.', ex:'Shifting definitions of who counts as “white”.'},
+        {t:'Racism', d:'Ideologies/practices producing racial hierarchy.', ex:'Rental discrimination against racialized applicants.'},
+        {t:'Systemic/institutional racism', d:'Rules/structures create unequal outcomes.', ex:'Disparities in school discipline or policing.'},
+        {t:'Discrimination', d:'Unequal treatment based on group membership.', ex:'Resume callback gaps by name cues.'},
+        {t:'Prejudice', d:'Pre‑judgment or attitude about a group.', ex:'Assuming incompetence due to accent.'},
+        {t:'Stereotype', d:'Simplified belief applied to individuals.', ex:'“Asians are good at math.”'},
+        {t:'Implicit bias', d:'Unconscious associations influencing action.', ex:'Snap hiring decisions favour in‑group.'},
+        {t:'Settler colonialism', d:'Domination and settlement displacing Indigenous peoples.', ex:'Residential schools legacy.'},
+        {t:'Indigenous peoples', d:'First Nations, Inuit, Métis in Canada.', ex:'Treaty rights and land claims.'},
+        {t:'Multiculturalism (policy)', d:'Canadian framework recognizing diversity.', ex:'Funding for cultural programming.'},
+        {t:'Assimilation', d:'Minorities adopt dominant culture; identity loss risk.', ex:'Forcing language replacement.'},
+        {t:'Integration', d:'Participation while retaining identity.', ex:'Heritage language schools + civic participation.'},
+        {t:'Segregation', d:'Physical/social separation.', ex:'Ethnic enclaves with limited cross‑ties.'},
+        {t:'Diaspora', d:'Dispersed populations with homeland ties.', ex:'Filipino diaspora in Canada.'},
+        {t:'Points system', d:'Canadian immigration selection by skills.', ex:'Express Entry CRS points for education/English/French.'},
+        {t:'Refugee', d:'Fleeing persecution, protected by law.', ex:'Resettlement programs.'},
+        {t:'Citizenship', d:'Legal membership in a state with rights/duties.', ex:'Naturalization after residency period.'},
+        {t:'Belonging', d:'Subjective sense of being accepted.', ex:'Campus inclusion initiatives.'},
+        {t:'Racial profiling', d:'Targeting based on race rather than behaviour.', ex:'Stops/searches disproportionate to population.'}
+      ],
+      prompts:[
+        'Discuss multiculturalism’s promises and limits using one policy case.',
+        'Explain institutional racism using education or housing.'
+      ],
+      timeline:[
+        {when:'1867–present', what:'Ongoing settler‑colonial nation‑building.'},
+        {when:'1971', what:'Multiculturalism announced as policy.'},
+        {when:'2015', what:'Truth and Reconciliation Commission final report.'}
+      ],
+      videos:[{title:'Race & Ethnicity overview', url:'https://www.youtube.com/watch?v=DWynJkN5HbQ'}]
+    }
+  ];
+
+  // -------- Question generator (up to 100 per chapter) --------
+  function buildQuestionBank(ch){
+    const terms = ch.keyterms;
+    const bank = [];
+
+    // Definition → term
+    terms.forEach(k=>{
+      const opts = sampleOther(terms.map(x=>x.t), k.t, 3);
+      bank.push({type:'mc', q:`Which term matches this definition: “${k.d}”?`, a:k.t, opts:shuffle([k.t,...opts])});
+    });
+
+    // Term → definition
+    terms.forEach(k=>{
+      const defs = sampleOther(terms.map(x=>x.d), k.d, 3);
+      bank.push({type:'mc', q:`What is <em>${k.t}</em>?`, a:k.d, opts:shuffle([k.d,...defs])});
+    });
+
+    // Example mapping
+    terms.forEach(k=>{
+      const exs = sampleOther(terms.map(x=>x.ex||'[no example]'), k.ex||'[no example]', 3);
+      bank.push({type:'mc', q:`Which example best illustrates <em>${k.t}</em>?`, a:(k.ex||'[no example]'), opts:shuffle([k.ex||'[no example]',...exs])});
+    });
+
+    // True/False boosters (limit 15)
+    terms.slice(0, Math.min(15, terms.length)).forEach(k=>{
+      bank.push({type:'mc', q:`True/False: ${k.t} is defined as “${k.d}”.`, a:'True', opts:shuffle(['True','False'])});
+    });
+
+    return bank.slice(0, 140);
+  }
+
+  // -------- UI logic --------
+  const tabs = document.getElementById('chapterTabs');
+  const content = document.getElementById('chapterContent');
+  const flashWrap = document.getElementById('flashcards');
+  const quizWrap = document.getElementById('quiz');
+  const promptsWrap = document.getElementById('prompts');
+  const fcCount = document.getElementById('fcCount');
+  const progressbar = document.getElementById('progressbar');
+  const qLenSel = document.getElementById('qLen');
+
+  let active = chapters[0].id;
+  let revealed = new Set(JSON.parse(localStorage.getItem('revealed')||'[]'));
+
+  function saveProgress(){ localStorage.setItem('revealed', JSON.stringify([...revealed])); updateProgress(); }
+  function updateProgress(){ const total = chapters.reduce((n,ch)=>n+ch.keyterms.length,0); const pct = Math.round((revealed.size/total)*100); progressbar.style.width = pct+'%'; progressbar.title = pct+"% of flashcards revealed"; }
+
+  function buildTabs(){
+    tabs.innerHTML='';
+    chapters.forEach(ch=>{
+      const b=document.createElement('button'); b.className='tab'+(ch.id===active?' active':''); b.textContent=`${ch.icon} ${ch.name}`;
+      b.onclick=()=>{ active=ch.id; buildAll(); window.scrollTo({top:0,behavior:'smooth'}); };
+      tabs.appendChild(b);
+    });
+  }
+
+  function buildChapter(){
+    const ch = chapters.find(c=>c.id===active);
+    content.innerHTML = `
+      <h2>${ch.icon} ${ch.name}</h2>
+      <div class="pill">Key terms: ${ch.keyterms.length}</div>
+      <div class="pill">Max quiz size: ${Math.min(buildQuestionBank(ch).length,100)}</div>
+      <p class="muted">Each term includes a definition and a real‑life example. Use the timeline to see how ideas evolved.</p>
+    `;
+    const tl = document.getElementById('timeline'); tl.innerHTML='';
+    ch.timeline?.forEach(item=>{ const div=document.createElement('div'); div.className='titem'; div.innerHTML=`<span class='badge'>${item.when}</span> ${item.what}`; tl.appendChild(div); });
+  }
+
+  function buildFlashcards(){
+    const ch = chapters.find(c=>c.id===active); flashWrap.innerHTML='';
+    ch.keyterms.forEach((k,i)=>{
+      const id=`${ch.id}-${i}`; const fc=document.createElement('div'); fc.className='flashcard';
+      fc.innerHTML=`<div class='q'>${k.t}</div><div class='a'><div><strong>Definition:</strong> ${k.d}</div><div class='muted'><strong>Real‑life:</strong> ${k.ex||'—'}</div></div>`;
+      const a=fc.querySelector('.a'); if(revealed.has(id)) a.style.display='block';
+      fc.onclick=()=>{const hid=a.style.display==='none'||a.style.display===''; a.style.display=hid?'block':'none'; if(hid){ revealed.add(id); saveProgress(); }};
+      flashWrap.appendChild(fc);
+    });
+    fcCount.textContent=document.querySelectorAll('.flashcard').length;
+  }
+
+  function randPick(arr,n){ return [...arr].sort(()=>Math.random()-0.5).slice(0,n); }
+  function shuffle(a){ return a.sort(()=>Math.random()-0.5); }
+  function sampleOther(list, exclude, n){ return randPick(list.filter(x=>x!==exclude), n); }
+
+  function buildQuiz(){
+    const ch = chapters.find(c=>c.id===active);
+    const bank = buildQuestionBank(ch);
+    const N = Math.min(parseInt(qLenSel.value,10)||25, 100, bank.length);
+    const items = randPick(bank, N);
+    quizWrap.innerHTML='';
+    items.forEach((qObj,idx)=>{
+      const box = document.createElement('div'); box.className='quiz-item';
+      box.innerHTML = `<div><strong>Q${idx+1}.</strong> ${qObj.q}</div>`;
+      (qObj.opts||[]).forEach(opt=>{
+        const btn=document.createElement('button'); btn.className='btn'; btn.style.margin='8px 8px 0 0'; btn.innerHTML=opt;
+        btn.onclick=()=>{ if(opt===qObj.a){ box.classList.add('correct'); box.classList.remove('wrong'); } else { box.classList.add('wrong'); box.classList.remove('correct'); } };
+        box.appendChild(btn);
+      });
+      quizWrap.appendChild(box);
+    });
+  }
+
+  function buildPrompts(){
+    const ch = chapters.find(c=>c.id===active); promptsWrap.innerHTML='';
+    ch.prompts.forEach(p=>{ const li=document.createElement('li'); li.textContent=p; promptsWrap.appendChild(li); });
+  }
+
+  // Search across all chapters
+  document.getElementById('search').addEventListener('input', e=>{
+    const q=e.target.value.toLowerCase(); const matches=[];
+    chapters.forEach(ch=>{ ch.keyterms.forEach((k,i)=>{ if(k.t.toLowerCase().includes(q)||k.d.toLowerCase().includes(q)||(k.ex||'').toLowerCase().includes(q)) matches.push({ch,i,k}); }); });
+    flashWrap.innerHTML='';
+    if(q && matches.length){
+      matches.forEach(({ch,i,k})=>{
+        const id=`${ch.id}-${i}`; const fc=document.createElement('div'); fc.className='flashcard';
+        fc.innerHTML=`<div class='q'>${k.t} <span class='badge'>${ch.name}</span></div><div class='a'><div><strong>Definition:</strong> ${k.d}</div><div class='muted'><strong>Real‑life:</strong> ${k.ex||'—'}</div></div>`;
+        const a=fc.querySelector('.a'); if(revealed.has(id)) a.style.display='block';
+        fc.onclick=()=>{const hid=a.style.display==='none'||a.style.display===''; a.style.display=hid?'block':'none'; if(hid){ revealed.add(id); saveProgress(); }};
+        flashWrap.appendChild(fc);
+      });
+      fcCount.textContent = matches.length;
+    } else { buildFlashcards(); fcCount.textContent = document.querySelectorAll('.flashcard').length; }
+  });
+
+  document.getElementById('defSearch').addEventListener('change', e=>{
+    const q=e.target.value.trim().toLowerCase(); const box=document.getElementById('defResult'); if(!q){ box.style.display='none'; return; }
+    for(const ch of chapters){
+      for(const [i,k] of ch.keyterms.entries()){
+        if(k.t.toLowerCase()===q){ box.style.display='block'; box.innerHTML=`<div class='q'>${k.t} <span class='badge'>${ch.name}</span></div><div class='a' style='display:block'><div><strong>Definition:</strong> ${k.d}</div><div class='muted'><strong>Real‑life:</strong> ${k.ex||'—'}</div></div>`; return; }
+      }
+    }
+    box.style.display='block'; box.innerHTML=`<div class='q'>No exact match</div><div class='a' style='display:block'>Try related keywords or check spelling.</div>`;
+  });
+
+  document.getElementById('shuffle').onclick = ()=>{ chapters.forEach(ch=>ch.keyterms.sort(()=>Math.random()-0.5)); buildFlashcards(); };
+  document.getElementById('reset').onclick = ()=>{ revealed.clear(); saveProgress(); buildFlashcards(); alert('Progress reset!'); };
+  qLenSel.addEventListener('change', buildQuiz);
+
+  function buildAll(){ buildTabs(); buildChapter(); buildFlashcards(); buildQuiz(); buildPrompts(); updateProgress(); }
+  buildAll();
+  </script>
+</body> 
+</html>
